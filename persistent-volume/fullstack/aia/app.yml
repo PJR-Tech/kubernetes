@@ -1,0 +1,65 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: sloopstash-${ENVIRONMENT}-aia-app-log
+spec:
+  storageClassName: sloopstash-aia-app-log-local
+  capacity:
+    storage: 2Gi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  local:
+    path: /mnt/sloopstash/${ENVIRONMENT}/aia/app/log
+  claimRef:
+    namespace: sloopstash-${ENVIRONMENT}-aia
+    name: sloopstash-${ENVIRONMENT}-aia-app-log
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+          - key: kubernetes.io/os
+            operator: In
+            values:
+              - linux
+          - key: node-role.kubernetes.io/worker
+            operator: In
+            values:
+              - worker
+          - key: type
+            operator: In
+            values:
+              - on-premise
+              - cloud
+          - key: provider
+            operator: In
+            values:
+              - host
+              - aws
+              - azure
+              - sloopengine
+          - key: service
+            operator: In
+            values:
+              - virtualbox
+              - vmware
+              - ec2
+              - eks
+              - aks
+              - compute
+          - key: region
+            operator: In
+            values:
+              - local
+              - ap-south-1
+              - centralindia
+              - ind-chn-1
+          - key: availability_zone
+            operator: In
+            values:
+              - local-b
+              - local-c
+              - ap-south-1a
+              - zone-1
+              - ind-chn-1a

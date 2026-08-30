@@ -32,3 +32,32 @@ kubectl apply -f https://raw.githubusercontent.com/PJR-Tech/kubernetes/refs/head
 Infrastructure
 
 kubectl apply -f https://raw.githubusercontent.com/PJR-Tech/kubernetes/refs/heads/main/cluster-role-binding/infrastructure/devops.yml
+
+
+
+Kubernetes role Template
+----------------------------------------
+Data:
+
+kubectl apply -f https://raw.githubusercontent.com/PJR-Tech/kubernetes/refs/heads/main/role/data/data-science.yml -n sloopstash-stg-aia
+
+fullstack:
+
+kubectl apply -f https://raw.githubusercontent.com/PJR-Tech/kubernetes/refs/heads/main/role/fullstack/backend.yml -n sloopstash-stg-aia
+kubectl apply -f https://raw.githubusercontent.com/PJR-Tech/kubernetes/refs/heads/main/role/fullstack/frontend.yml -n sloopstash-stg-aia
+kubectl apply -f https://raw.githubusercontent.com/PJR-Tech/kubernetes/refs/heads/main/role/fullstack/qa.yml -n sloopstash-stg-aia
+
+
+infrastructure
+
+kubectl apply -f https://raw.githubusercontent.com/PJR-Tech/kubernetes/refs/heads/main/role/infrastructure/devops.yml -n sloopstash-stg-aia
+
+kubectl apply -f https://raw.githubusercontent.com/PJR-Tech/kubernetes/refs/heads/main/role/infrastructure/noc.yml -n sloopstash-stg-aia
+
+
+Kubernetes role-binding Template
+----------------------------------------
+
+infrastructure:
+
+kubectl apply -f https://raw.githubusercontent.com/PJR-Tech/kubernetes/refs/heads/main/role-binding/infrastructure/devops.yml -n sloopstash-stg-aia
